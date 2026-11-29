@@ -1,11 +1,14 @@
-package com.example;
+package com.example.io;
 
+import com.example.domain.Orientation;
+import com.example.domain.Position;
+import com.example.domain.RobotState;
 import org.junit.jupiter.api.Test;
 
-import static com.example.Orientation.E;
-import static com.example.Orientation.N;
-import static com.example.Orientation.S;
-import static com.example.Orientation.W;
+import static com.example.domain.Orientation.E;
+import static com.example.domain.Orientation.N;
+import static com.example.domain.Orientation.S;
+import static com.example.domain.Orientation.W;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class RobotStateFormatterTest {

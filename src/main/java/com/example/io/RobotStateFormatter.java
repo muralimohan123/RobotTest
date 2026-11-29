@@ -1,4 +1,6 @@
-package com.example;
+package com.example.io;
+
+import com.example.domain.RobotState;
 
 public class RobotStateFormatter {
 

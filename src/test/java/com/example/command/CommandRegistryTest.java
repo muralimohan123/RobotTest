@@ -1,4 +1,4 @@
-package com.example;
+package com.example.command;
 
 import org.junit.jupiter.api.Test;
 

@@ -1,5 +1,9 @@
-package com.example;
+package com.example.command;
 
+import com.example.domain.Orientation;
+import com.example.domain.Position;
+import com.example.domain.RobotState;
+import com.example.domain.World;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 

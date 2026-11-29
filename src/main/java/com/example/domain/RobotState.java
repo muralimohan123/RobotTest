@@ -1,4 +1,4 @@
-package com.example;
+package com.example.domain;
 
 import java.util.Objects;
 
@@ -33,7 +33,7 @@ public record RobotState(Position position, Orientation orientation, boolean los
         return new RobotState(position, orientation, true);
     }
 
-    void requireActive() {
+    public void requireActive() {
         if (lost) {
             throw new IllegalStateException("Robot is lost");
         }

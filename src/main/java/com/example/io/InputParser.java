@@ -1,5 +1,9 @@
-package com.example;
+package com.example.io;
 
+import com.example.domain.Orientation;
+import com.example.domain.Position;
+import com.example.domain.RobotState;
+import com.example.domain.World;
 import java.util.ArrayList;
 import java.util.List;
 

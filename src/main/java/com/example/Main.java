@@ -1,5 +1,9 @@
 package com.example;
 
+import com.example.command.CommandRegistry;
+import com.example.command.RobotRunner;
+import com.example.io.InputParser;
+import com.example.io.RobotStateFormatter;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;

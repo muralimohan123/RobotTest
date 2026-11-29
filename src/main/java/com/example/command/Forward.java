@@ -1,4 +1,8 @@
-package com.example;
+package com.example.command;
+
+import com.example.domain.Position;
+import com.example.domain.RobotState;
+import com.example.domain.World;
 
 public class Forward implements Command {
 

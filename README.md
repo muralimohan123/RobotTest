@@ -31,9 +31,6 @@ Expected output for the sample in `sample-input.txt`:
 2 3 S
 ```
 
-Invalid input prints `Error: <message>` to standard error (with the line number where
-relevant) and exits with status 1. No results are printed in that case.
-
 ## Input format
 
 ```
@@ -50,44 +47,53 @@ The spec limits are enforced when parsing: coordinates up to 50 and instructions
 
 - Java 27
 - Tests: JUnit 5
-- Dependencies are wired by hand (constructor injection in `Main`). There is no DI framework.
 
 ## Design
 
-| Class | Role |
-|---|---|
-| `Position` | Immutable `(x, y)` grid coordinate |
-| `Orientation` | N/E/S/W with left/right turns and the step one move forward |
-| `RobotState` | Immutable position, orientation and lost flag. Transitions return a new state |
-| `World` | Grid bounds and the set of scents |
-| `Command` | `RobotState execute(RobotState, World)` |
-| `TurnLeft`, `TurnRight`, `Forward` | The three commands |
-| `CommandRegistry` | Maps an instruction character to its `Command` |
-| `RobotRunner` | Resolves an instruction string and applies it, stopping when the robot is lost |
-| `InputParser`, `InputMission` | Turns input lines into a `World` and a list of robots |
-| `RobotStateFormatter` | Formats a final state as `x y O` or `x y O LOST` |
-| `App`, `Main` | Wiring and I/O |
+Packages depend in one direction: `command` and `io` depend on `domain`, and `domain` depends
+on nothing.
+
+| Package | Class | Role |
+|---|---|---|
+| `com.example.domain` | `Position` | Immutable `(x, y)` grid coordinate |
+| | `Orientation` | N/E/S/W with left/right turns and the step one move forward |
+| | `RobotState` | Immutable position, orientation and lost flag. Transitions return a new state |
+| | `World` | Grid bounds and the set of scents |
+| `com.example.command` | `Command` | `RobotState execute(RobotState, World)` |
+| | `TurnLeft`, `TurnRight`, `Forward` | The three commands |
+| | `CommandRegistry` | Maps an instruction character to its `Command` |
+| | `RobotRunner` | Resolves an instruction string and applies it, stopping when the robot is lost |
+| `com.example.io` | `InputParser`, `InputMission` | Turns input lines into a `World` and a list of robots |
+| | `RobotStateFormatter` | Formats a final state as `x y O` or `x y O LOST` |
+| `com.example` | `App`, `Main` | Wiring and I/O |
 
 ### Adding a command
 
-Implement `Command` and register its character in `CommandRegistry`. The parser and runner
+Followed a Command Design pattern to implement `Command` and register its character in `CommandRegistry`. The parser and runner
 don't need to change.
 
-## Decisions and assumptions
-
+## Assumptions
 - **Scent is per grid point.** The spec says an off-world move "from a grid point from which a
   robot has been previously lost" is ignored, so a scent blocks every off-world move from that
   point (a corner scent blocks both directions). Moves that stay inside the world are never
   affected by a scent.
 - **`Forward` leaves the scent.** It writes the scent at the last position just before the robot
-  becomes lost. All other commands are pure.
+  becomes lost.
 - **A lost robot is final.** Its last position and orientation are kept for the output, and any
   further transition on it throws `IllegalStateException`. The runner stops at the first lost state.
+
+## Decisions
+- **Design**
+  - Since the requirements are compact, dependencies are wired by hand (constructor injection in `Main`). There is no DI framework.
 - **Instructions are validated before anything runs.** An unknown character is rejected as
   `Unknown command: 'X' at index N`, so a bad instruction string cannot leave scents behind.
 - **Character commands.** Each command is one character, as in the brief.
-- **Error handling.** Bad input throws `IllegalArgumentException` with a clear message, which
-  `Main` reports on standard error.
+- **Error handling.** 
+  - Bad input throws `IllegalArgumentException` with a clear message, which
+    `Main` reports on standard error.
+  - Invalid input prints `Error: <message>` to standard error (with the line number where
+    relevant) and exits with status 1. No results are printed in that case.
+  - Exits at the point of error, without continuing to process or navigate rest of the robots.
 - **Parsing.**
   - Extra whitespace around values is accepted.
   - Trailing blank lines are ignored. Any other blank line is an instruction line, so a robot
@@ -101,3 +107,4 @@ don't need to change.
 - Take an input file path as an argument, and package a runnable jar.
 - Report every input error at once instead of stopping at the first.
 - Add an end-to-end test that drives `Main` through standard input and output.
+- Dependency Injection is a core pattern, which can be introduced to make, switching implementation, testing etc easier.

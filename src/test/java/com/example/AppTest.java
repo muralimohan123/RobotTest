@@ -1,5 +1,9 @@
 package com.example;
 
+import com.example.command.CommandRegistry;
+import com.example.command.RobotRunner;
+import com.example.io.InputParser;
+import com.example.io.RobotStateFormatter;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;

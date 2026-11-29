@@ -1,4 +1,4 @@
-package com.example;
+package com.example.domain;
 
 public enum Orientation {
     N(0, 1),

@@ -1,4 +1,4 @@
-package com.example;
+package com.example.domain;
 
 public record Position(int x, int y) {
 

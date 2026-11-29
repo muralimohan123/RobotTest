@@ -1,11 +1,15 @@
-package com.example;
+package com.example.io;
 
+import com.example.domain.Orientation;
+import com.example.domain.Position;
+import com.example.domain.RobotState;
+import com.example.domain.World;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
 
-import static com.example.Orientation.E;
-import static com.example.Orientation.N;
+import static com.example.domain.Orientation.E;
+import static com.example.domain.Orientation.N;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
