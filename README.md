@@ -100,7 +100,8 @@ don't need to change.
     can have no instructions.
   - A final robot whose empty instruction line is the last line is therefore treated as missing
     its instructions and rejected.
-  - Instruction characters are checked by the runner, not the parser.
+  - Instruction characters are checked by the runner, not the parser. This makes the runner not get tied to the commands. but a slight disadvantage is that the error messages will not have the line 
+    number, if it failed at runner.
 
 ## What I'd do with more time
 
