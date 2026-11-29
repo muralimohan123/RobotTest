@@ -1,0 +1,49 @@
+package com.example;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
+public class TurnLeftTest {
+
+    private static final Position START = new Position(1, 1);
+
+    private final Command turnLeft = new TurnLeft();
+    private World world;
+
+    @BeforeEach
+    public void setUp() {
+        world = new World(5, 3);
+    }
+
+    @Test
+    public void turnsTheRobotNinetyDegreesAnticlockwise() {
+        RobotState result = turnLeft.execute(new RobotState(START, Orientation.N), world);
+
+        assertEquals(Orientation.W, result.orientation());
+    }
+
+    @Test
+    public void staysOnTheSameGridPoint() {
+        RobotState result = turnLeft.execute(new RobotState(START, Orientation.E), world);
+
+        assertEquals(START, result.position());
+    }
+
+    @Test
+    public void doesNotLeaveAScent() {
+        turnLeft.execute(new RobotState(START, Orientation.N), world);
+
+        assertFalse(world.hasScent(START));
+    }
+
+    @Test
+    public void rejectsALostRobot() {
+        RobotState lost = new RobotState(START, Orientation.N).markLost();
+
+        assertThrows(IllegalStateException.class, () -> turnLeft.execute(lost, world));
+    }
+}
