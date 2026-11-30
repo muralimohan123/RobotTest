@@ -94,6 +94,7 @@ don't need to change.
   - Invalid input prints `Error: <message>` to standard error (with the line number where
     relevant) and exits with status 1. No results are printed in that case.
   - Exits at the point of error, without continuing to process or navigate rest of the robots.
+  - Runtime exceptions, which are unexpected, will not print any output.
 - **Parsing.**
   - Extra whitespace around values is accepted.
   - Trailing blank lines are ignored. Any other blank line is an instruction line, so a robot
@@ -103,9 +104,10 @@ don't need to change.
   - Instruction characters are checked by the runner, not the parser. This makes the runner not get tied to the commands. but a slight disadvantage is that the error messages will not have the line 
     number, if it failed at runner.
 
-## What I'd do with more time
+## Next steps / Improvements
 
 - Take an input file path as an argument, and package a runnable jar.
 - Report every input error at once instead of stopping at the first.
+- Improve tune time exception handling, by reporting robots which failed and still giving an expected output for robots which do not fail.
 - Add an end-to-end test that drives `Main` through standard input and output.
 - Dependency Injection is a core pattern, which can be introduced to make, switching implementation, testing etc easier.
