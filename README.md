@@ -103,11 +103,14 @@ don't need to change.
     its instructions and rejected.
   - Instruction characters are checked by the runner, not the parser. This makes the runner not get tied to the commands. but a slight disadvantage is that the error messages will not have the line 
     number, if it failed at runner.
+- **Data Store**
+  - In memory to keep it simple, disadvantage is that scents are lost on application restart.
 
 ## Next steps / Improvements
 
 - Take an input file path as an argument, and package a runnable jar.
 - Report every input error at once instead of stopping at the first.
-- Improve tune time exception handling, by reporting robots which failed and still giving an expected output for robots which do not fail.
+- Improve run time exception handling, so we still have an output with clear distinction between robots that failed and robots that were able to navigate
+- Use a database for durable persistence that survives app restarts
 - Add an end-to-end test that drives `Main` through standard input and output.
-- Dependency Injection is a core pattern, which can be introduced to make, switching implementation, testing etc easier.
+- Dependency Injection is a core pattern, which can be introduced to make switching implementation, testing etc easier.
