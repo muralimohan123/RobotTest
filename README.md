@@ -17,7 +17,9 @@ mvn clean verify
 
 ## Run
 
-Input is read from standard input, and one result line is printed per robot.
+Input is read from standard input, and one result line is printed per robot. 
+If typing in instructions/input from command line, you have to indicate EOF by using Cmd+D or similar based on your Operating System.
+Or you can give the input in a file as given below:
 
 ```sh
 mvn -q compile exec:java < sample-input.txt
