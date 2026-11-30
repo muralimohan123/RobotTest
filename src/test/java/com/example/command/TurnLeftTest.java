@@ -9,7 +9,6 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class TurnLeftTest {
 
@@ -45,9 +44,9 @@ public class TurnLeftTest {
     }
 
     @Test
-    public void rejectsALostRobot() {
+    public void ignoresALostRobot() {
         RobotState lost = new RobotState(START, Orientation.N).markLost();
 
-        assertThrows(IllegalStateException.class, () -> turnLeft.execute(lost, world));
+        assertEquals(lost, turnLeft.execute(lost, world));
     }
 }

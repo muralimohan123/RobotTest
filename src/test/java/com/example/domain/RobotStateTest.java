@@ -69,29 +69,22 @@ public class RobotStateTest {
     }
 
     @Test
-    public void lostRobotCannotTurnLeft() {
-        assertThrows(IllegalStateException.class, lost::turnLeft);
+    public void lostRobotIgnoresTurnLeft() {
+        assertEquals(lost, lost.turnLeft());
     }
 
     @Test
-    public void lostRobotCannotTurnRight() {
-        assertThrows(IllegalStateException.class, lost::turnRight);
+    public void lostRobotIgnoresTurnRight() {
+        assertEquals(lost, lost.turnRight());
     }
 
     @Test
-    public void lostRobotCannotMove() {
-        assertThrows(IllegalStateException.class, () -> lost.moveTo(new Position(0, 0)));
+    public void lostRobotIgnoresMoveTo() {
+        assertEquals(lost, lost.moveTo(new Position(0, 0)));
     }
 
     @Test
-    public void lostRobotCannotBeLostAgain() {
-        assertThrows(IllegalStateException.class, lost::markLost);
-    }
-
-    @Test
-    public void lostRobotRejectionMessageSaysRobotIsLost() {
-        IllegalStateException thrown = assertThrows(IllegalStateException.class, lost::turnLeft);
-
-        assertEquals("Robot is lost", thrown.getMessage());
+    public void lostRobotIgnoresBeingLostAgain() {
+        assertEquals(lost, lost.markLost());
     }
 }

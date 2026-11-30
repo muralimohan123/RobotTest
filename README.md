@@ -50,8 +50,6 @@ The spec limits are enforced when parsing: coordinates up to 50 and instructions
 
 ## Design
 
-Packages depend in one direction: `command` and `io` depend on `domain`, and `domain` depends
-on nothing.
 
 | Package | Class | Role |
 |---|---|---|
@@ -69,7 +67,7 @@ on nothing.
 
 ### Adding a command
 
-Followed a Command Design pattern to implement `Command` and register its character in `CommandRegistry`. The parser and runner
+Implement `Command` and register its character in `CommandRegistry`. The parser and runner
 don't need to change.
 
 ## Assumptions
@@ -79,12 +77,15 @@ don't need to change.
   affected by a scent.
 - **`Forward` leaves the scent.** It writes the scent at the last position just before the robot
   becomes lost.
-- **A lost robot is final.** Its last position and orientation are kept for the output, and any
-  further transition on it throws `IllegalStateException`. The runner stops at the first lost state.
+- **A lost robot is final.** Its last position and orientation are kept for the output. Any
+  further instruction is ignored and leaves its state unchanged, without throwing: `RobotState`
+  transitions on a lost robot return the same state, and `Forward` leaves no scent for a lost
+  robot. The runner also stops at the first lost state.
 
 ## Decisions
 - **Design**
   - Since the requirements are compact, dependencies are wired by hand (constructor injection in `Main`). There is no DI framework.
+  - Created an output formatter `RobotStateFormatter` rather than overriding a toString() method for RobotState, as the output format is part of the contract and should be independent
 - **Instructions are validated before anything runs.** An unknown character is rejected as
   `Unknown command: 'X' at index N`, so a bad instruction string cannot leave scents behind.
 - **Character commands.** Each command is one character, as in the brief.

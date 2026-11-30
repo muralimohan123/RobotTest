@@ -8,7 +8,9 @@ public class Forward implements Command {
 
     @Override
     public RobotState execute(RobotState state, World world) {
-        state.requireActive();
+        if (state.lost()) {
+            return state;
+        }
 
         Position next = state.orientation().forwardFrom(state.position());
         if (world.contains(next)) {

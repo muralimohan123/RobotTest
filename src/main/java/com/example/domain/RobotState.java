@@ -14,28 +14,18 @@ public record RobotState(Position position, Orientation orientation, boolean los
     }
 
     public RobotState turnLeft() {
-        requireActive();
-        return new RobotState(position, orientation.left());
+        return lost ? this : new RobotState(position, orientation.left());
     }
 
     public RobotState turnRight() {
-        requireActive();
-        return new RobotState(position, orientation.right());
+        return lost ? this : new RobotState(position, orientation.right());
     }
 
     public RobotState moveTo(Position newPosition) {
-        requireActive();
-        return new RobotState(newPosition, orientation);
+        return lost ? this : new RobotState(newPosition, orientation);
     }
 
     public RobotState markLost() {
-        requireActive();
-        return new RobotState(position, orientation, true);
-    }
-
-    public void requireActive() {
-        if (lost) {
-            throw new IllegalStateException("Robot is lost");
-        }
+        return lost ? this : new RobotState(position, orientation, true);
     }
 }

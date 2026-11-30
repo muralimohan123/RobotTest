@@ -9,7 +9,6 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class ForwardTest {
@@ -127,18 +126,26 @@ public class ForwardTest {
     }
 
     @Test
-    public void rejectsALostRobot() {
+    public void lostRobotStaysWhereItIsInsteadOfMoving() {
         RobotState lost = new RobotState(new Position(2, 2), Orientation.N).markLost();
 
-        assertThrows(IllegalStateException.class, () -> forward.execute(lost, world));
+        assertEquals(lost, forward.execute(lost, world));
     }
 
     @Test
-    public void rejectsALostRobotEvenAtAScentedEdge() {
+    public void lostRobotAtAnEdgeLeavesNoNewScent() {
+        RobotState lost = new RobotState(new Position(3, 3), Orientation.N).markLost();
+
+        assertEquals(lost, forward.execute(lost, world));
+        assertFalse(world.hasScent(new Position(3, 3)));
+    }
+
+    @Test
+    public void lostRobotAtAScentedEdgeStaysUnchanged() {
         world.leaveScent(new Position(3, 3));
         RobotState lost = new RobotState(new Position(3, 3), Orientation.N).markLost();
 
-        assertThrows(IllegalStateException.class, () -> forward.execute(lost, world));
+        assertEquals(lost, forward.execute(lost, world));
     }
 
     private RobotState execute(int x, int y, Orientation orientation) {
